@@ -1,0 +1,140 @@
+\documentclass[12pt, a4paper]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{abstract}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{lipsum} % Remove this - just for placeholder text
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Running Title}
+\lhead{\small Author et al.}
+\cfoot{\thepage}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+% Hyperlink styling
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% -----------------------------------------------
+\begin{document}
+
+% Title block
+\title{\LARGE\textbf{Your Paper Title Here} \\[0.5em]
+\large A Subtitle If Needed}
+
+\author{
+    First Author\textsuperscript{1} \and
+    Second Author\textsuperscript{2} \\[0.5em]
+    \small \textsuperscript{1}Department, University, Country \\
+    \small \textsuperscript{2}Department, University, Country \\[0.3em]
+    \small Correspondence: \href{mailto:email@example.com}{email@example.com}
+}
+
+\date{\small Submitted: \today}
+
+\maketitle
+\thispagestyle{empty}
+
+% -----------------------------------------------
+\begin{abstract}
+\noindent
+Your abstract goes here. Briefly summarize the background, objectives, methods, results, and conclusions. Typically 150--250 words.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} keyword one, keyword two, keyword three, keyword four
+\end{abstract}
+
+\doublespacing
+
+% -----------------------------------------------
+\section{Introduction}
+\lipsum[1] % Replace with your text
+
+% -----------------------------------------------
+\section{Literature Review}
+\lipsum[2]
+
+% -----------------------------------------------
+\section{Methodology}
+
+\subsection{Study Design}
+\lipsum[3]
+
+\subsection{Data Collection}
+\lipsum[4]
+
+\subsection{Analysis}
+\lipsum[5]
+
+% -----------------------------------------------
+\section{Results}
+
+\subsection{Main Findings}
+\lipsum[6]
+
+% Example table
+\begin{table}[h!]
+\centering
+\caption{Example Table Caption}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Variable} & \textbf{Group A} & \textbf{Group B} \\
+\midrule
+Metric 1 & 0.85 & 0.78 \\
+Metric 2 & 0.91 & 0.88 \\
+Metric 3 & 0.73 & 0.80 \\
+\bottomrule
+\end{tabular}
+\label{tab:results}
+\end{table}
+
+% Example figure
+\begin{figure}[h!]
+\centering
+% \includegraphics[width=0.7\textwidth]{your_figure.png}
+\caption{Example Figure Caption}
+\label{fig:example}
+\end{figure}
+
+% -----------------------------------------------
+\section{Discussion}
+\lipsum[7]
+
+% -----------------------------------------------
+\section{Conclusion}
+\lipsum[8]
+
+% -----------------------------------------------
+\section*{Acknowledgements}
+The authors would like to thank...
+
+% -----------------------------------------------
+\section*{Declarations}
+\noindent\textbf{Funding:} This research received no external funding. \\
+\noindent\textbf{Conflicts of Interest:} The authors declare no conflict of interest. \\
+\noindent\textbf{Data Availability:} Data available upon reasonable request.
+
+% -----------------------------------------------
+\bibliographystyle{ieeetr} % Or: plain, apa, chicago, etc.
+\bibliography{references}  % references.bib file
+
+\end{document}

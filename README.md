@@ -1,0 +1,1 @@
+# Kutatasmodszertan2026

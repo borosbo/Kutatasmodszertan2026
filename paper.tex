@@ -1,0 +1,90 @@
+\documentclass[12pt, a4paper]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{abstract}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{lipsum} % Remove this - just for placeholder text
+
+% Page style
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Running Title}
+\lhead{\small Author et al.}
+\cfoot{\thepage}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+% Hyperlink styling
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% -----------------------------------------------
+\begin{document}
+
+% Title block
+\title{\LARGE\textbf{Your Paper Title Here} \\[0.5em]
+\large A Subtitle If Needed}
+
+\author{
+    First Author\textsuperscript{1} \and
+    Second Author\textsuperscript{2} \\[0.5em]
+    \small \textsuperscript{1}Department, University, Country \\
+    \small \textsuperscript{2}Department, University, Country \\[0.3em]
+    \small Correspondence: \href{mailto:email@example.com}{email@example.com}
+}
+
+\date{\small Submitted: \today}
+
+\maketitle
+\thispagestyle{empty}
+
+% -----------------------------------------------
+\input{abstract.tex}
+
+% -----------------------------------------------
+\input{introduction.tex}
+
+\doublespacing
+
+% -----------------------------------------------
+\input{literature_review.tex}
+
+% -----------------------------------------------
+\input{methodology.tex}
+
+% -----------------------------------------------
+\input{results.tex}
+
+% -----------------------------------------------
+\input{discussion.tex}
+
+% -----------------------------------------------
+\input{conclusion.tex}
+
+% -----------------------------------------------
+\input{acknowledgements.tex}
+
+% -----------------------------------------------
+\input{declarations.tex}
+
+% -----------------------------------------------
+\bibliographystyle{ieeetr} % Or: plain, apa, chicago, etc.
+\bibliography{references}  % references.bib file
+
+\end{document}

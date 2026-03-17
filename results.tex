@@ -5,3 +5,19 @@ Quantitative analysis demonstrates that the proposed framework reduced total mis
 \subsection{MoME Perception Robustness and Resilience} The MoME fusion architecture was evaluated against critical sensor failure scenarios using the nuScenes-R benchmark. The results indicate that the Adaptive Query Router (AQR) effectively decoupled inter-modal dependencies, preventing the performance degradation often seen in joint-learning systems when a sensor fails \cite{park2024resilient}. In conditions involving a complete LiDAR-drop, the MoME framework improved mean Average Precision (mAP) by 4.2\% compared to state-of-the-art models by successfully transitioning object queries to the camera expert \cite{park2024resilient}. In limited field-of-view scenarios, the improvement reached 6.7\% \cite{park2024resilient}.
 The neuromorphic tracking component maintained robust obstacle localization at distances up to 9 meters. For objects within a 2-to-4-meter range, the system achieved a mean Intersection over Union (mIOU) of 0.85, significantly outperforming standard deep reinforcement learning baselines \cite{sanyal2024evplanner}. By adaptively toggling sensor duty cycles and disabling high-power modules during redundant phases, the MoME system provided an additional 15\% saving in perception-related energy draw, contributing to a total cumulative reduction of 35\% in system-wide power consumption \cite{khan2025ai, peterson2022lidar}.
 \subsection{Spectral Efficiency and Network Convergence} The network performance of the multi-UAV-IRS system was assessed using spectral efficiency and signal coverage metrics. Simulation results for the DMROF framework show that the learning agents reached a 96\% cumulative reward after 200 episodes, outperforming competing models by approximately 4\% in terms of convergence speed \cite{khan2025ai}. The integration of optimized IRS phase shifts resulted in a Signal-to-Interference-plus-Noise Ratio (SINR) coverage rate of 58\%, representing a 7.4\% gain over the nearest competing algorithms \cite{khan2025ai}. Additionally, the dependency-aware offloading logic (ETOU-DQN) reduced the training requirements for reaching quality-of-service targets by 35\%, ensuring energy-optimal task execution orders in resource-constrained environments \cite{liang2026dependency}.
+\begin{table}[h]
+\centering
+\caption{Quantitative Comparison of Proposed Framework vs. Baselines}
+\label{table:results_comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Metric} & \textbf{Baseline (DRL)} & \textbf{Proposed (PgNN-MoME)} & \textbf{Improvement (\%)} \\
+\midrule
+Total Energy (Wh)   & 30.98 \cite{cosar2025swarm}      & 26.82 \cite{cosar2025swarm}      & 13.4\% $\downarrow$ \\
+Mission Time (s)    & 13.49 \cite{hu2025improved}      & 12.78 \cite{hu2025improved}      & 5.2\%  $\downarrow$ \\
+SINR Coverage       & 54.0\% \cite{khan2025ai}         & 58.0\% \cite{khan2025ai}         & 7.4\%  $\uparrow$   \\
+Tracking mIOU       & 0.75 \cite{sanyal2024evplanner}  & 0.85 \cite{sanyal2024evplanner}  & 13.3\% $\uparrow$   \\
+LiDAR-Drop mAP      & 54.9 \cite{park2024resilient}    & 59.1 \cite{park2024resilient}    & 7.6\%  $\uparrow$   \\
+\bottomrule
+\end{tabular}
+\end{table}

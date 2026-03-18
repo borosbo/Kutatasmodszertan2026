@@ -4,5 +4,173 @@ The neurosymbolic architecture proposed in this work is designed to overcome the
 In contrast to traditional navigation models that rely on simplified linear energy approximations, this framework adopts a non-linear power consumption function derived from blade-element and momentum theory \cite{liang2026dependency, cinar2025comprehensive}. This power model characterizes the total energy demand as a composite of profile power, which covers blade drag, and induced power required for hovering \cite{liang2026dependency}. By incorporating fuselage drag ratios and rotor tip speed constants, the model captures the reality that flying either too slowly or too fast results in excessive battery drain \cite{sanyal2024evplanner, cosar2025swarm}. This enables the trajectory optimizer to identify a characteristic optimal velocity for specific mission depths, effectively minimizing the energy-per-meter expenditure \cite{sanyal2024evplanner}.
 \subsection{Physics-Guided Neural Network (PgNN) Framework} The PgNN serves as the primary trajectory planner, utilizing a deep learning architecture that embeds domain-specific physical knowledge directly into the training process. Conventional fitting-based predictors often suffer from extrapolation inaccuracies when encountering high-agility maneuvers, a phenomenon where the model generates paths that are mathematically optimal but physically infeasible \cite{hu2025improved, sanyal2024evplanner}. To mitigate these errors, the PgNN employs a composite loss function that enforces strict consistency with the laws of flight \cite{sanyal2024evplanner}.
 This loss function is divided into three critical components. First, a data-fitting term ensures that the network's predictions align with ground-truth trajectories obtained from offline simulations \cite{sanyal2024evplanner}. Second, a physics-consistency term penalizes any predicted states that violate the underlying dynamic equations of motion, ensuring that the drone respects its mechanical and aerodynamic limits \cite{sanyal2024evplanner, folk2025towards}. Third, an energy efficiency term integrates the high-fidelity power function over the predicted flight horizon to minimize total expenditure \cite{sanyal2024evplanner, liang2026dependency}. By adjusting the regularization weights between these terms, the framework balances the trade-off between path smoothness and reactive maneuverability in dynamic environments \cite{sanyal2024evplanner}.
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.6cm and 0.9cm,
+        every node/.style={font=\small},
+        block/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=1.0cm, text width=2.6cm,
+            align=center, fill=white
+        },
+        lossblock/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=1.0cm, text width=2.9cm,
+            align=center, fill=blue!6
+        },
+        outblock/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=1.0cm, text width=2.4cm,
+            align=center, fill=teal!8
+        },
+        pgnn/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=1.4cm, text width=2.6cm,
+            align=center, fill=violet!10
+        },
+        tradeoff/.style={
+            draw=gray!50, rounded corners=4pt,
+            minimum height=0.9cm, text width=2.4cm,
+            align=center, fill=gray!6
+        },
+        arrow/.style={-{Stealth[length=5pt]}, gray!70, line width=0.6pt},
+    ]
+    \node[lossblock, fill=blue!8]  (L1)
+        {Data-fitting term\\[2pt]{\scriptsize aligns with\\simulation trajectories}};
+    \node[lossblock, fill=orange!10, right=of L1] (L2)
+        {Physics-consistency\\[2pt]{\scriptsize enforces equations\\of motion}};
+    \node[lossblock, fill=teal!10,  right=of L2]  (L3)
+        {Energy-efficiency\\[2pt]{\scriptsize integrates power\\over flight horizon}};
+ 
+    \node[draw=gray!50, dashed, rounded corners=5pt,
+          fit=(L1)(L2)(L3), inner sep=10pt,
+          label={[font=\small, anchor=south, yshift=8pt]north:
+                 \textbf{Composite loss function $\mathcal{L}$}}] (lossbox) {};
+ 
+    \node[pgnn, below=1.1cm of L2] (pgnn)
+        {\textbf{PgNN}\\trajectory planner\\{\scriptsize deep network}};
+ 
+    \draw[arrow] (L1.south) -- (pgnn.north west);
+    \draw[arrow] (L2.south) -- (pgnn.north);
+    \draw[arrow] (L3.south) -- (pgnn.north east);
+ 
+    \node[block, left=1.0cm of pgnn] (input)
+        {UAV state\\[2pt]{\scriptsize pos, vel,\\wind field}};
+    \draw[arrow] (input.east) -- (pgnn.west);
+ 
+    \node[outblock, right=1.0cm of pgnn] (output)
+        {Trajectory\\[2pt]{\scriptsize waypoints,\\velocity profile}};
+    \draw[arrow] (pgnn.east) -- (output.west);
+ 
+    \node[tradeoff, below=1.1cm of pgnn, xshift=-2.3cm] (smooth)
+        {Path smoothness\\{\scriptsize weight $\lambda_1$}};
+    \node[tradeoff, below=1.1cm of pgnn, xshift=+2.3cm] (maneuv)
+        {Maneuverability\\{\scriptsize weight $\lambda_2$}};
+ 
+    \draw[arrow] (pgnn.south west) -- (smooth.north);
+    \draw[arrow] (pgnn.south east) -- (maneuv.north);
+ 
+    \node[font=\scriptsize, text=gray!70]
+        at ($(smooth)!0.5!(maneuv) + (0,-0.75cm)$)
+        {$\longleftrightarrow$ regularisation balance $\longleftrightarrow$};
+    \end{tikzpicture}
+    \caption{Physics-Guided Neural Network (PgNN) architecture. Three loss
+             components jointly constrain training: a data-fitting term aligns
+             predictions with offline simulation trajectories, a physics-consistency
+             term penalises violations of the equations of motion, and an
+             energy-efficiency term minimises total power expenditure over the
+             planned horizon. Regularisation weights $\lambda_1$ and $\lambda_2$
+             control the trade-off between path smoothness and reactive
+             maneuverability.}
+    \label{fig:pgnn_architecture}
+\end{figure}
 \subsection{Resilient Multi-Modal Expert (MoME) Fusion Architecture} To resolve the resource paradox—where increased autonomy leads to rapid energy depletion—we implement a MoME architecture that manages the drone's high-power perception suite \cite{park2024resilient, peterson2022lidar}. Traditional multi-sensor fusion often involves the continuous operation of all modalities, leading to redundant energy draw. In our framework, the perception system is composed of three specialized expert decoders: a camera expert, a LiDAR expert, and a fused expert \cite{park2024resilient}.
 Selection between these experts is managed by an Adaptive Query Router (AQR) that utilizes a local attention mechanism to evaluate the quality and positional relevance of incoming data \cite{park2024resilient}. For every object query generated by the perception system, the AQR calculates a selection probability based on environmental variables such as visibility, lighting, and sensor noise levels \cite{park2024resilient, wu2025comparative}. When the router identifies high-confidence features from low-power sensors, it systematically reduces the duty cycle of high-power modules like LiDAR, which can draw up to 6W of power \cite{peterson2022lidar, park2024resilient}. This adaptive strategy maintains high detection precision while significantly extending the drone's operational horizon \cite{park2024resilient, semenyuk2025advances}.
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.5cm and 0.8cm,
+        every node/.style={font=\small},
+        sensor/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=0.9cm, text width=1.8cm,
+            align=center, fill=gray!6
+        },
+        featblock/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=2.4cm, text width=2.4cm,
+            align=center, fill=violet!10
+        },
+        aqr/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=2.2cm, text width=2.4cm,
+            align=center, fill=orange!10
+        },
+        expert/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=0.9cm, text width=2.6cm,
+            align=center
+        },
+        env/.style={
+            draw=gray!60, rounded corners=4pt,
+            minimum height=0.8cm, text width=2.4cm,
+            align=center, fill=gray!6
+        },
+        arrow/.style={-{Stealth[length=5pt]}, gray!70, line width=0.6pt},
+    ]
+    \node[sensor]                     (cam)   {Camera};
+    \node[sensor, below=0.4cm of cam] (lidar) {LiDAR\\{\scriptsize ($\leq$6 W)}};
+    \node[sensor, below=0.4cm of lidar](radar) {Radar};
+
+    \node[featblock, right=1.0cm of lidar] (feat)
+        {\textbf{Feature}\\[-1pt]\textbf{extraction}\\[4pt]{\scriptsize object queries}};
+
+    \draw[arrow] (cam.east)   -- (feat.north west);
+    \draw[arrow] (lidar.east) -- (feat.west);
+    \draw[arrow] (radar.east) -- (feat.south west);
+
+    \node[env, above=0.9cm of feat, xshift=3.2cm] (env)
+        {Env.\ context\\{\scriptsize visibility, noise,\\[-2pt]lighting}};
+
+    \node[aqr, right=0.8cm of feat] (aqr)
+        {\textbf{Adaptive Query}\\[-1pt]\textbf{Router (AQR)}\\[4pt]
+         {\scriptsize local attention\\[-2pt]mechanism}};
+
+    \draw[arrow] (feat.east)  -- (aqr.west);
+    \draw[arrow] (env.south)  -- (aqr.north);
+
+    \node[expert, fill=blue!8,   right=1.0cm of aqr, yshift= 1.2cm] (eC)
+        {Camera expert\\{\scriptsize low-light, texture}};
+    \node[expert, fill=orange!10, right=1.0cm of aqr]               (eL)
+        {LiDAR expert\\{\scriptsize depth, fog-robust}};
+    \node[expert, fill=teal!10,  right=1.0cm of aqr, yshift=-1.2cm] (eF)
+        {Fused expert\\{\scriptsize multi-modal}};
+
+    \draw[arrow] (aqr.east) -- (eC.west);
+    \draw[arrow] (aqr.east) -- (eL.west);
+    \draw[arrow] (aqr.east) -- (eF.west);
+
+    \node[sensor, right=0.7cm of eL, fill=teal!8, text width=2.0cm] (det)
+        {Object\\detection};
+    \draw[arrow] (eC.east) -| (det.north);
+    \draw[arrow] (eL.east) --  (det.west);
+    \draw[arrow] (eF.east) -| (det.south);
+
+    \node[draw=gray!40, dashed, rounded corners=4pt,
+          text width=11.0cm, align=center,
+          below=1.2cm of aqr, xshift=1.0cm,
+          font=\scriptsize, text=gray!70, inner sep=5pt]
+        {When AQR identifies high-confidence features from low-power sensors
+         $\Rightarrow$ LiDAR duty cycle reduced, extending flight endurance.};
+    \end{tikzpicture}
+    \caption{Resilient Multi-Modal Expert (MoME) fusion architecture. Sensor
+             inputs (camera, LiDAR, radar) are passed through a shared feature
+             extraction module to generate object queries. The Adaptive Query
+             Router (AQR) evaluates environmental context via local attention
+             and routes each query to the most appropriate expert decoder.
+             When low-power sensors provide high-confidence detections, the AQR
+             reduces the LiDAR duty cycle, preserving battery endurance without
+             degrading detection accuracy.}
+    \label{fig:mome_architecture}
+\end{figure}

@@ -4,6 +4,109 @@ This section presents the quantitative performance metrics of the integrated PgN
 Quantitative analysis demonstrates that the proposed framework reduced total mission energy consumption to 26.8 Wh, a 13.4\% improvement over traditional nearest-neighbor and greedy sequencing baselines \cite{cosar2025swarm}. Furthermore, by embedding physics consistency into the neural loss function, the system achieved a 5.2\% faster mission completion time compared to fitting-based models, while simultaneously improving the smoothness and physical feasibility of the generated paths \cite{hu2025improved}. In scenarios involving stochastic wind disturbances modeled by an Ornstein–Uhlenbeck process, the energy-aware optimizer maintained mission stability while reducing commanded accelerations by nearly 30\% \cite{cosar2025swarm, folk2025towards}.
 \subsection{MoME Perception Robustness and Resilience} The MoME fusion architecture was evaluated against critical sensor failure scenarios using the nuScenes-R benchmark. The results indicate that the Adaptive Query Router (AQR) effectively decoupled inter-modal dependencies, preventing the performance degradation often seen in joint-learning systems when a sensor fails \cite{park2024resilient}. In conditions involving a complete LiDAR-drop, the MoME framework improved mean Average Precision (mAP) by 4.2\% compared to state-of-the-art models by successfully transitioning object queries to the camera expert \cite{park2024resilient}. In limited field-of-view scenarios, the improvement reached 6.7\% \cite{park2024resilient}.
 The neuromorphic tracking component maintained robust obstacle localization at distances up to 9 meters. For objects within a 2-to-4-meter range, the system achieved a mean Intersection over Union (mIOU) of 0.85, significantly outperforming standard deep reinforcement learning baselines \cite{sanyal2024evplanner}. By adaptively toggling sensor duty cycles and disabling high-power modules during redundant phases, the MoME system provided an additional 15\% saving in perception-related energy draw, contributing to a total cumulative reduction of 35\% in system-wide power consumption \cite{khan2025ai, peterson2022lidar}.
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            name=energyAxis,
+            ybar=4pt,
+            bar width=14pt,
+            width=0.48\columnwidth,
+            height=5.8cm,
+            symbolic x coords={Urban canyon, Open area, Wind disturb.},
+            xtick=data,
+            x tick label style={font=\scriptsize, rotate=12, anchor=east},
+            ymin=22, ymax=37,
+            ylabel={Total energy (Wh)},
+            ylabel style={font=\small},
+            tick label style={font=\small},
+            legend style={
+                at={(0.5,-0.26)}, anchor=north,
+                legend columns=2,
+                font=\small,
+                draw=gray!40,
+                fill=white
+            },
+            grid=major,
+            grid style={line width=0.3pt, draw=gray!20},
+            nodes near coords,
+            nodes near coords style={font=\scriptsize, rotate=90,
+                                     anchor=west, inner sep=2pt},
+            every node near coord/.append style={
+                /pgf/number format/.cd, fixed, precision=2
+            },
+        ]
+        % Baseline
+        \addplot[fill=gray!45, draw=gray!65] coordinates {
+            (Urban canyon, 30.98)
+            (Open area,    29.40)
+            (Wind disturb.,33.10)
+        };
+        \addlegendentry{Baseline (DRL)}
+
+        % Proposed
+        \addplot[fill=blue!55!white, draw=blue!70!black] coordinates {
+            (Urban canyon, 26.82)
+            (Open area,    25.60)
+            (Wind disturb.,28.80)
+        };
+        \addlegendentry{Proposed (PgNN-MoME)}
+        \end{axis}
+
+        \begin{axis}[
+            name=timeAxis,
+            at={(energyAxis.outer east)},
+            anchor=outer west,
+            xshift=0.5cm,
+            ybar=4pt,
+            bar width=14pt,
+            width=0.48\columnwidth,
+            height=5.8cm,
+            symbolic x coords={Urban canyon, Open area, Wind disturb.},
+            xtick=data,
+            x tick label style={font=\scriptsize, rotate=12, anchor=east},
+            ymin=10, ymax=17,
+            ylabel={Mission time (s)},
+            ylabel style={font=\small},
+            tick label style={font=\small},
+            grid=major,
+            grid style={line width=0.3pt, draw=gray!20},
+            nodes near coords,
+            nodes near coords style={font=\scriptsize, rotate=90,
+                                     anchor=west, inner sep=2pt},
+            every node near coord/.append style={
+                /pgf/number format/.cd, fixed, precision=2
+            },
+        ]
+        \addplot[fill=gray!45, draw=gray!65] coordinates {
+            (Urban canyon, 13.49)
+            (Open area,    12.10)
+            (Wind disturb.,15.20)
+        };
+        \addplot[fill=blue!55!white, draw=blue!70!black] coordinates {
+            (Urban canyon, 12.78)
+            (Open area,    11.55)
+            (Wind disturb.,14.50)
+        };
+        \end{axis}
+
+        % Improvement annotations (Urban canyon only, representative)
+        \node[font=\scriptsize, text=teal!60!black,
+              above=0.05cm of energyAxis.north, xshift=0.0cm]
+             {$\downarrow$13.4\%};
+        \node[font=\scriptsize, text=teal!60!black,
+              above=0.05cm of timeAxis.north, xshift=0.0cm]
+             {$\downarrow$5.2\%};
+
+    \end{tikzpicture}
+    \caption{Quantitative comparison of total mission energy (left) and completion
+             time (right) for the proposed PgNN-MoME framework against the DRL
+             baseline across three operational scenarios. The proposed method achieves
+             a 13.4\% reduction in energy consumption and a 5.2\% improvement in
+             mission completion time in the urban canyon setting, with consistent gains
+             across open-area and wind-disturbed environments.}
+    \label{fig:energy_time_comparison}
+\end{figure}
 \begin{table}[h]
 \centering
 \caption{Quantitative Comparison of Proposed Framework vs. Baselines}

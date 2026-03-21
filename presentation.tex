@@ -1,0 +1,160 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\pgfplotsset{compat=1.18}
+
+
+\title[Energy-Optimal UAV Navigation]{Physics-Guided Trajectory Planning and Resilient Multi-Modal Expert Fusion for Energy-Optimal Autonomous UAV Navigation}
+\author[Lámfalusi et al.]{Lámfalusi Ádám \and Boros Botond \and Süle Ferenc \and Márton Balázs}
+\institute[ELTE]{Faculty of Informatics, Eötvös Loránd University}
+\date{March 25, 2026}
+
+\begin{document}
+
+% Slide 1: Title Slide
+\begin{frame}
+\titlepage
+\end{frame}
+
+% Slide 2: Motivation & Problem Statement
+\begin{frame}{The "Resource Paradox" in UAV Autonomy}
+\begin{itemize}
+    \item \textbf{Energy Constraints:} UAV endurance is strictly limited by the energy density of lithium-based batteries.
+    \item \textbf{Intelligence vs. Endurance:} Higher autonomy requires high-performance sensing (e.g., LiDAR consuming up to 6W) and heavy processing, which rapidly depletes battery reserves.
+    \item \textbf{Non-linear Physics:} Flight power consumption is non-linear; flying too fast or too slow results in excessive energy waste.
+    \item \textbf{Research Goal:} Develop a framework that balances mission time and energy preservation (the "Knee-point" problem).
+\end{itemize}
+\end{frame}
+
+% Slide 3: Proposed Neurosymbolic Framework
+\begin{frame}{The PgNN-MoME Architecture}
+We propose an integrated neurosymbolic framework consisting of two pillars:
+\vspace{0.5cm}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+    \textbf{1. Physics-Guided Neural Networks (PgNN)}
+    \begin{itemize}
+        \item Trajectory planning.
+        \item Embeds flight physics directly into the learning process.
+    \end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+    \textbf{2. Resilient Multi-Modal Expert (MoME) Fusion}
+    \begin{itemize}
+        \item Resource-efficient perception.
+        \item Adaptively manages sensor duty cycles.
+    \end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Slide 4: Physics-Guided Trajectory Planning (PgNN)
+\begin{frame}{PgNN: Energy-Optimal Trajectories}
+The PgNN uses a \textbf{composite loss function} to ensure paths are physically feasible and energy-efficient:
+\begin{enumerate}
+    \item \textbf{Data-fitting term:} Aligns predictions with offline simulation trajectories.
+    \item \textbf{Physics-consistency term:} Penalizes violations of equations of motion (thrust, drag, rotor dynamics).
+    \item \textbf{Energy-efficiency term:} Integrates a high-fidelity power function over the flight horizon to minimize expenditure.
+\end{enumerate}
+\textbf{Outcome:} Identifies an optimal velocity ($v_{opt}$) between 8 and 11 m/s for minimal energy-per-meter.
+\end{frame}
+
+% Slide 5: Resilient Multi-Modal Expert Fusion (MoME)
+\begin{frame}{MoME: Adaptive Sensor Management}
+To solve the resource paradox, we manage high-power sensors via an \textbf{Adaptive Query Router (AQR)}:
+\begin{itemize}
+    \item \textbf{Specialized Experts:} Camera expert, LiDAR expert, and Fused expert.
+    \item \textbf{Dynamic Routing:} AQR uses local attention to evaluate environmental context (visibility, lighting, noise).
+    \item \textbf{Power Saving:} If low-power sensors (cameras) provide high-confidence features, the system reduces the \textbf{LiDAR duty cycle}, saving up to 6W.
+    \item \textbf{Resilience:} Successfully decouples modal dependencies, maintaining detection even during sensor failure (e.g., LiDAR-drop).
+\end{itemize}
+\end{frame}
+
+% Slide 6: Experimental Results
+\begin{frame}{Quantitative Results: Flight Efficiency}
+\textbf{Energy vs. Time across Operational Scenarios}
+\vspace{0.1cm}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.55]
+    \begin{axis}[
+        ybar=4pt, bar width=10pt,
+        ylabel={Total energy (Wh)},
+        symbolic x coords={Urban, Open, Wind},
+        xtick=data,
+        ymin=22, ymax=37,
+        grid=major, grid style={line width=0.3pt, draw=gray!20},
+        legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2},
+        nodes near coords,
+        nodes near coords style={font=\tiny, rotate=90, anchor=west}
+    ]
+    % Data from Figure 3 & Results
+    \addplot[fill=gray!45, draw=gray!65] coordinates {(Urban, 30.98) (Open, 29.40) (Wind, 33.10)};
+    \addplot[fill=blue!50, draw=blue!70] coordinates {(Urban, 26.82) (Open, 25.60) (Wind, 28.80)};
+    \legend{Baseline, Proposed}
+    \end{axis}
+    \end{tikzpicture}
+\end{column}
+\begin{column}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.55]
+    \begin{axis}[
+        ybar=4pt, bar width=10pt,
+        ylabel={Mission time (s)},
+        symbolic x coords={Urban, Open, Wind},
+        xtick=data,
+        ymin=10, ymax=18,
+        grid=major, grid style={line width=0.3pt, draw=gray!20},
+        legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2},
+        nodes near coords,
+        nodes near coords style={font=\tiny, rotate=90, anchor=west}
+    ]
+    % Data from Figure 3
+    \addplot[fill=gray!45, draw=gray!65] coordinates {(Urban, 13.49) (Open, 12.10) (Wind, 15.20)};
+    \addplot[fill=blue!50, draw=blue!70] coordinates {(Urban, 12.78) (Open, 11.55) (Wind, 14.50)};
+    \legend{Baseline, Proposed}
+    \end{axis}
+    \end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.6cm}
+\begin{itemize}
+    \item \textbf{13.4\% energy reduction} and \textbf{5.2\% faster} completion in urban canyon settings.
+    \item Optimized velocity ($v_{opt}$) identified between \textbf{8 and 11 m/s}.
+    \item Wind stability maintained with \textbf{30\% lower commanded acceleration}.
+\end{itemize}
+\end{frame}
+
+% Updated Perception Slide 7 using High-Impact Metrics
+\begin{frame}{Quantitative Results: Perception Resilience}
+The MoME framework maintains detection accuracy while minimizing "Resource Paradox" drain.
+\vspace{0.3cm}
+\begin{columns}
+\begin{column}{0.48\textwidth}
+    \begin{block}{Tracking (mIOU)}
+        \centering
+        \huge \textbf{0.85} \\ 
+        \normalsize \textit{13.3\% Improvement}
+    \end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+    \begin{block}{LiDAR-Drop (mAP)}
+        \centering
+        \huge \textbf{59.1} \\ 
+        \normalsize \textit{7.6\% Improvement}
+    \end{block}
+\end{column}
+\end{columns}
+\vspace{0.4cm}
+\begin{itemize}
+    \item \textbf{Decoupled Dependencies:} Successfully transitions to camera expert during total LiDAR failure, improving mAP by \textbf{4.2\% to 6.7\%}.
+    \item \textbf{Long-Range Robustness:} Maintained obstacle localization up to \textbf{9 meters}.
+    \item \textbf{Total Power Gain:} Duty-cycling high-power sensors (LiDAR $\leq$6W) provides a \textbf{35\% cumulative reduction} in system power.
+\end{itemize}
+\end{frame}
+
+\end{document}

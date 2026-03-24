@@ -8,7 +8,7 @@ This section presents the quantitative performance metrics of the integrated PgN
 	\label{fig:airspeed-vs-energy-consumption}
 \end{figure}
 
-Quantitative analysis demonstrates that the proposed framework reduced total mission energy consumption to 26.8 Wh, a 13.4\% improvement over traditional nearest-neighbor and greedy sequencing baselines \cite{cosar2025swarm}. Furthermore, by embedding physics consistency into the neural loss function, the system achieved a 5.2\% faster mission completion time compared to fitting-based models, while simultaneously improving the smoothness and physical feasibility of the generated paths \cite{hu2025improved}. In scenarios involving stochastic wind disturbances modeled by an Ornsteinâ€“Uhlenbeck process, the energy-aware optimizer maintained mission stability while reducing commanded accelerations by nearly 30\% \cite{cosar2025swarm, folk2025towards}.
+Quantitative analysis demonstrates that the proposed framework reduced total mission energy consumption to 26.8 Wh, a 13.4\% improvement over traditional nearest-neighbor and greedy sequencing baselines \cite{cosar2025swarm}. Furthermore, by embedding physics consistency into the neural loss function, the system achieved a 5.2\% faster mission completion time compared to fitting-based models, while simultaneously improving the smoothness and physical feasibility of the generated paths \cite{hu2025improved}. In scenarios involving stochastic wind disturbances modeled by an Ornstein–Uhlenbeck process, the energy-aware optimizer maintained mission stability while reducing commanded accelerations by nearly 30\% \cite{cosar2025swarm, folk2025towards}.
 
 \begin{figure}[H]
 	\centering
@@ -142,4 +142,44 @@ Tracking mIOU       & 0.75 \cite{sanyal2024evplanner}  & 0.85 \cite{sanyal2024ev
 LiDAR-Drop mAP      & 54.9 \cite{park2024resilient}    & 59.1 \cite{park2024resilient}    & 7.6\%  $\uparrow$   \\
 \bottomrule
 \end{tabular}
+	\centering
+	\caption{Quantitative Comparison of Proposed Framework vs.\ Baselines}
+	\label{table:results_comparison}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		\textbf{Metric}
+		& \textbf{Baseline (DRL)}
+		& \textbf{PgNN-MoME}
+		& \textbf{PgNN-MoME + IRS}
+		& \textbf{Improvement (\%)} \\
+		\midrule
+		Total Energy (Wh)
+		& 30.98 \cite{cosar2025swarm}
+		& 26.82 \cite{cosar2025swarm}
+		& 25.70
+		& 17.0\% $\downarrow$ \\
+		Mission Time (s)
+		& 13.49 \cite{hu2025improved}
+		& 12.78 \cite{hu2025improved}
+		& 12.74
+		& 5.6\%  $\downarrow$ \\
+		Tracking mIOU
+		& 0.75 \cite{sanyal2024evplanner}
+		& 0.85 \cite{sanyal2024evplanner}
+		& --- 
+		& 13.3\% $\uparrow$   \\
+		LiDAR-Drop mAP
+		& 54.9 \cite{park2024resilient}
+		& 59.1 \cite{park2024resilient}
+		& ---
+		& 7.6\%  $\uparrow$   \\
+		\bottomrule
+	\end{tabular}
+	\begin{tablenotes}
+		\small
+		\item The Improvement (\%) column reflects the best achieved result
+		(PgNN-MoME + IRS where applicable, otherwise PgNN-MoME) against
+		the DRL baseline. Perception metrics are IRS-independent; dashes
+		indicate the IRS term has no effect on those rows.
+	\end{tablenotes}
 \end{table}

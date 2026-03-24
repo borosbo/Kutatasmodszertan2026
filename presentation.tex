@@ -130,30 +130,41 @@ To solve the resource paradox, we manage high-power sensors via an \textbf{Adapt
 \end{frame}
 
 % Updated Perception Slide 7 using High-Impact Metrics
-\begin{frame}{Quantitative Results: Perception Resilience}
-The MoME framework maintains detection accuracy while minimizing "Resource Paradox" drain.
-\vspace{0.3cm}
+\begin{frame}{Quantitative Results: Holistic Performance Gains}
+
 \begin{columns}
 \begin{column}{0.48\textwidth}
+    \begin{block}{Total Energy (Wh)}
+        \centering
+        \large \textbf{26.82} \\ 
+        \small \textit{13.4\% Improvement $\downarrow$}
+    \end{block}
     \begin{block}{Tracking (mIOU)}
         \centering
-        \huge \textbf{0.85} \\ 
-        \normalsize \textit{13.3\% Improvement}
+        \large \textbf{0.85} \\ 
+        \small \textit{13.3\% Improvement $\uparrow$}
     \end{block}
 \end{column}
 \begin{column}{0.48\textwidth}
+    \begin{block}{Mission Time (s)}
+        \centering
+        \large \textbf{12.78} \\ 
+        \small \textit{5.2\% Improvement $\downarrow$}
+    \end{block}
     \begin{block}{LiDAR-Drop (mAP)}
         \centering
-        \huge \textbf{59.1} \\ 
-        \normalsize \textit{7.6\% Improvement}
+        \large \textbf{59.1} \\ 
+        \small \textit{7.6\% Improvement $\uparrow$}
     \end{block}
 \end{column}
 \end{columns}
-\vspace{0.4cm}
+
+\vspace{0.3cm}
 \begin{itemize}
-    \item \textbf{Decoupled Dependencies:} Successfully transitions to camera expert during total LiDAR failure, improving mAP by \textbf{4.2\% to 6.7\%}.
-    \item \textbf{Long-Range Robustness:} Maintained obstacle localization up to \textbf{9 meters}.
-    \item \textbf{Total Power Gain:} Duty-cycling high-power sensors (LiDAR $\leq$6W) provides a \textbf{35\% cumulative reduction} in system power.
+    \item \textbf{Optimal Velocity:} Identified $v_{opt}$ at 8--11 m/s for max efficiency.
+    \item \textbf{Power Savings:} 35\% total reduction via adaptive sensor duty-cycling.
+    \item \textbf{Robustness:} 9m localization maintained during total LiDAR failure.
+    \item \textbf{Stability:} 30\% lower commanded accelerations in wind scenarios.
 \end{itemize}
 \end{frame}
 

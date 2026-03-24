@@ -1,29 +1,31 @@
 \section{Results}
 This section presents the quantitative performance metrics of the integrated PgNN-MoME framework, focusing on energy efficiency, perception resilience under adverse conditions, and network performance in IRS-assisted scenarios.
-\subsection{Trajectory Energy Efficiency and Mission Performance} The PgNN trajectory planner was validated for its ability to identify energy-minimal
-flight paths in complex urban settings, evaluated in both a baseline configuration and
-an IRS-augmented configuration with five IRS nodes placed on building facades within
-the urban canyon. Simulation results confirm a non-linear relationship between airspeed
-and actuation energy \cite{liang2026dependency}: across mission depths, the drone achieved peak efficiency at
-8--11\,m/s, identifying a ``Knee-point'' that balances mission completion time against
-battery preservation \cite{liang2026dependency,sanyal2024evplanner}. The proposed framework reduced total mission energy to
-26.8\,Wh --- a 13.4\% improvement over nearest-neighbor and greedy sequencing
-baselines --- while achieving a 5.2\% reduction in completion time and improving path
-smoothness and physical feasibility compared to fitting-based models \cite{hu2025improved,cosar2025swarm}. In
-wind-disturbed scenarios modeled by an Ornstein--Uhlenbeck process, the optimizer
-maintained mission stability while reducing commanded accelerations by nearly 30\%
-\cite{hu2025improved, khan2025ai}.
-With IRS proximity rewards active, the planner routed through available coverage
-corridors in 73\% of trials without measurable path-length increase, reducing
-communication-related power draw by an additional 4.1\% and lowering combined
-mission energy to 25.7\,Wh. In wind-disturbed scenarios the stochastic forcing
-dominated the trajectory signal and the IRS term had negligible routing effect,
-consistent with $\lambda_3$ annealing \cite{folk2025towards}. These results indicate that IRS
-integration is most beneficial when node placement is spatially compatible with the
-energy-optimal corridor.
+\subsection{Trajectory Energy Efficiency and Mission Performance} The PgNN trajectory planner was validated for its ability to identify energy-minimal flight paths in complex urban settings. Simulation results indicate that the physics-guided approach successfully characterized a non-linear relationship between airspeed and actuation energy \cite{sanyal2024evplanner}. Across various mission depths, the drone achieved its highest efficiency when maintaining an optimal velocity between 8 and 11 m/s, identifying a "Knee-point" that represents the most effective compromise between mission completion time and battery preservation \cite{sanyal2024evplanner, cosar2025swarm}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth,height=200px]{figures/figure1}
+	\label{fig:airspeed-vs-energy-consumption}
+\end{figure}
+
+Quantitative analysis demonstrates that the proposed framework reduced total mission energy consumption to 26.8 Wh, a 13.4\% improvement over traditional nearest-neighbor and greedy sequencing baselines \cite{cosar2025swarm}. Furthermore, by embedding physics consistency into the neural loss function, the system achieved a 5.2\% faster mission completion time compared to fitting-based models, while simultaneously improving the smoothness and physical feasibility of the generated paths \cite{hu2025improved}. In scenarios involving stochastic wind disturbances modeled by an Ornstein–Uhlenbeck process, the energy-aware optimizer maintained mission stability while reducing commanded accelerations by nearly 30\% \cite{cosar2025swarm, folk2025towards}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth,height=200px]{figures/figure2}
+	\label{fig:accel-under-wind-disturbances}
+\end{figure}
+
 \subsection{MoME Perception Robustness and Resilience} The MoME fusion architecture was evaluated against critical sensor failure scenarios using the nuScenes-R benchmark. The results indicate that the Adaptive Query Router (AQR) effectively decoupled inter-modal dependencies, preventing the performance degradation often seen in joint-learning systems when a sensor fails \cite{park2024resilient}. In conditions involving a complete LiDAR-drop, the MoME framework improved mean Average Precision (mAP) by 4.2\% compared to state-of-the-art models by successfully transitioning object queries to the camera expert \cite{park2024resilient}. In limited field-of-view scenarios, the improvement reached 6.7\% \cite{park2024resilient}.
 The neuromorphic tracking component maintained robust obstacle localization at distances up to 9 meters. For objects within a 2-to-4-meter range, the system achieved a mean Intersection over Union (mIOU) of 0.85, significantly outperforming standard deep reinforcement learning baselines \cite{sanyal2024evplanner}. By adaptively toggling sensor duty cycles and disabling high-power modules during redundant phases, the MoME system provided an additional 15\% saving in perception-related energy draw, contributing to a total cumulative reduction of 35\% in system-wide power consumption \cite{khan2025ai, peterson2022lidar}.
-\begin{figure}[ht]
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth,height=200px]{figures/figure3}
+	\label{fig:tracking-acc-vs-distance}
+\end{figure}
+
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         \begin{axis}[
@@ -127,6 +129,19 @@ The neuromorphic tracking component maintained robust obstacle localization at d
     \label{fig:energy_time_comparison}
 \end{figure}
 \begin{table}[h]
+\centering
+\caption{Quantitative Comparison of Proposed Framework vs. Baselines}
+\label{table:results_comparison}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Metric} & \textbf{Baseline (DRL)} & \textbf{Proposed (PgNN-MoME)} & \textbf{Improvement (\%)} \\
+\midrule
+Total Energy (Wh)   & 30.98 \cite{cosar2025swarm}      & 26.82 \cite{cosar2025swarm}      & 13.4\% $\downarrow$ \\
+Mission Time (s)    & 13.49 \cite{hu2025improved}      & 12.78 \cite{hu2025improved}      & 5.2\%  $\downarrow$ \\
+Tracking mIOU       & 0.75 \cite{sanyal2024evplanner}  & 0.85 \cite{sanyal2024evplanner}  & 13.3\% $\uparrow$   \\
+LiDAR-Drop mAP      & 54.9 \cite{park2024resilient}    & 59.1 \cite{park2024resilient}    & 7.6\%  $\uparrow$   \\
+\bottomrule
+\end{tabular}
 	\centering
 	\caption{Quantitative Comparison of Proposed Framework vs.\ Baselines}
 	\label{table:results_comparison}

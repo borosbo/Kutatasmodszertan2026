@@ -2,24 +2,32 @@
 
 % Packages
 \usepackage[margin=1in]{geometry}
-\usepackage{times}
+\usepackage{newpxtext, newpxmath}
+%\usepackage{fourier}
 \usepackage{setspace}
-\usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{cite}
 \usepackage{abstract}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{threeparttable}
+\setlength{\headheight}{13.6pt}
+\addtolength{\topmargin}{-1.6pt}
 \usepackage{caption}
 \usepackage{booktabs}
-\usepackage{lipsum} % Remove this - just for placeholder text
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{float}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc}
+\pgfplotsset{compat=1.18}
 
 % Page style
 \pagestyle{fancy}
 \fancyhf{}
-\rhead{\small Running Title}
-\lhead{\small Author et al.}
+\rhead{\small Energy-Optimal PgNN-MoME UAV Navigation}
+\lhead{\small Lámfalusi, Márton, Süle, Boros }
 \cfoot{\thepage}
 
 % Section formatting
@@ -38,14 +46,13 @@
 \begin{document}
 
 % Title block
-\title{\LARGE\textbf{Your Paper Title Here} \\[0.5em]
-\large A Subtitle If Needed}
-
+\title{\LARGE\textbf{Physics-Guided Trajectory Planning and Resilient Multi-Modal Expert Fusion for Energy-Optimal Autonomous UAV Navigation}}
 \author{
-    First Author\textsuperscript{1} \and
-    Second Author\textsuperscript{2} \\[0.5em]
-    \small \textsuperscript{1}Department, University, Country \\
-    \small \textsuperscript{2}Department, University, Country \\[0.3em]
+    Lámfalusi Ádám\textsuperscript{1} \and
+    Márton Balázs\textsuperscript{2} \and
+    Süle Ferenc\textsuperscript{3} \and
+    Boros Botond\textsuperscript{4} \\[0.5em]
+    \small \textsuperscript{1}Eötvös Loránd University, Faculty of Informatics \\
     \small Correspondence: \href{mailto:email@example.com}{email@example.com}
 }
 
@@ -55,84 +62,29 @@
 \thispagestyle{empty}
 
 % -----------------------------------------------
-\begin{abstract}
-The advancement of autonomous Unmanned Aerial Vehicle (UAV) technologies is currently restricted by limited onboard energy resources, which constrain mission complexity and operational reliability. While traditional artificial intelligence (AI) models have improved navigation, they often neglect the underlying physical laws of flight, leading to sub-optimal power utilization in dynamic environments. This work explores a novel neuromorphic navigation framework utilizing Physics-Guided Neural Networks (PgNN) to achieve energy-optimal path planning. By incorporating physical models—including thrust forces, aerodynamic drag, and rotor dynamics—directly into the neural network's composite loss function, the system restricts the solution space to physically feasible behaviors. This integration enables the AI to learn near-minimum energy paths by respecting the inherently non-linear relationship between flight velocity and power consumption. Experimental results in simulated environments demonstrate that this physics-guided approach generates more efficient trajectories compared to traditional depth-based perception methods, reducing both path length and flight duration.
-\end{abstract}
-
-\section{Introduction}
-Unmanned Aerial Vehicles have emerged as indispensable platforms for diverse applications, including environmental monitoring, disaster response, and medical logistics. As these systems transition from remote-controlled platforms to intelligent aerial agents, the demand for autonomous decision-making and perception has intensified. However, the growing complexity of AI-driven navigation introduces significant computational workloads that directly impact energy consumption. Because UAV endurance is strictly governed by the energy density of limited battery reserves, achieving high-energy efficiency is a critical requirement for sustainable autonomous operations.
-
-Traditional AI-based navigation algorithms often fall short in reactive scenarios because they rely on sensing modalities that do not provide data with sufficient speed or reliability. Furthermore, conventional vision-based systems incur high energy costs due to the processing requirements of frame-based cameras. A significant limitation of these standard models is their lack of an inherent grasp of physical dynamics, often leading to navigation outputs that defy basic physical laws and result in inefficient power usage. To address these gaps, recent research has pivoted toward Physics-Guided Neural Networks (PgNNs) that leverage prior knowledge of system dynamics to reduce reliance on extensive training datasets while improving model robustness.
-
-The core innovation of the PgNN approach lies in its loss function, which integrates data-fitting objectives with physics-consistency and energy-efficiency terms. These networks approximate the total energy consumption of a quadrotor by modeling the relationship between winding resistance, rotor speed, and current. Specifically, by embedding physical laws such as thrust force ($F_{thrust}$), gravitational acceleration ($g$), and aerodynamic drag ($d(v)$) into the learning process, the PgNN can predict optimal flight times that minimize energy expenditure. This methodology allows the UAV to identify a characteristic "optimal velocity" for various flight depths, balancing the trade-off between mission time and power draw. 
-
-Ultimately, this integrated framework represents a shift toward neurosymbolic design, uniting event-driven neuromorphic computing with symbolic reasoning and classical planning. By ensuring that predicted trajectories align with real-world dynamics, PgNNs enable autonomous drones to navigate complex environments—such as moving obstacles in drone racing—with high accuracy and responsiveness. This work highlights the potential of physics-guided planning to pave the way for next-generation, energy-aware autonomous aerial platforms.
-
-\doublespacing
+\input{abstract.tex}
 
 % -----------------------------------------------
-\section{Literature Review}
-\lipsum[2]
+\input{introduction.tex}
+
 
 % -----------------------------------------------
-\section{Methodology}
-
-\subsection{Study Design}
-\lipsum[3]
-
-\subsection{Data Collection}
-\lipsum[4]
-
-\subsection{Analysis}
-\lipsum[5]
+\input{literature_review.tex}
 
 % -----------------------------------------------
-\section{Results}
-
-\subsection{Main Findings}
-\lipsum[6]
-
-% Example table
-\begin{table}[h!]
-\centering
-\caption{Example Table Caption}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Variable} & \textbf{Group A} & \textbf{Group B} \\
-\midrule
-Metric 1 & 0.85 & 0.78 \\
-Metric 2 & 0.91 & 0.88 \\
-Metric 3 & 0.73 & 0.80 \\
-\bottomrule
-\end{tabular}
-\label{tab:results}
-\end{table}
-
-% Example figure
-\begin{figure}[h!]
-\centering
-% \includegraphics[width=0.7\textwidth]{your_figure.png}
-\caption{Example Figure Caption}
-\label{fig:example}
-\end{figure}
+\input{methodology.tex}
 
 % -----------------------------------------------
-\section{Discussion}
-\lipsum[7]
+\input{results.tex}
 
 % -----------------------------------------------
-\section{Conclusion}
-\lipsum[8]
+\input{discussion.tex}
 
 % -----------------------------------------------
-\section*{Acknowledgements}
-The authors would like to thank...
+\input{conclusion.tex}
 
 % -----------------------------------------------
-\section*{Declarations}
-\noindent\textbf{Funding:} This research received no external funding. \\
-\noindent\textbf{Conflicts of Interest:} The authors declare no conflict of interest. \\
-\noindent\textbf{Data Availability:} Data available upon reasonable request.
+\input{declarations.tex}
 
 % -----------------------------------------------
 \bibliographystyle{ieeetr} % Or: plain, apa, chicago, etc.

@@ -1,0 +1,25 @@
+\section{Introduction}
+The rapid proliferation of Unmanned Aerial Vehicles (UAVs) has fundamentally transformed their role from simple remote-controlled platforms into intelligent aerial agents capable of performing complex missions in infrastructure monitoring, disaster response, and medical logistics \cite{hu2025improved, cinar2025comprehensive}. The economic impact of this transition is substantial, with the global UAV market size expanding from approximately \$15 billion in 2018 to an estimated \$40 billion by 2024 \cite{cinar2025comprehensive}. However, the current advancement of autonomous aerial navigation is severely constrained by the limited energy density of onboard power resources. Unmanned systems are currently operating in a regime where the demand for computational intelligence and high-performance sensing has significantly outpaced the evolution of battery technology \cite{cinar2025comprehensive, liang2026dependency}. The research problem regarding drone resource efficiency is multifaceted, involving a complex interplay between propulsion dynamics, computational workloads, and stochastic environmental factors. UAV endurance is governed by the energy density (Wh/kg) of lithium-based battery
+packs, limiting both flight duration and payload capacity \cite{cinar2025comprehensive}.
+While hydrogen fuel cell hybrids offer higher energy densities, they introduce
+architectural complexity including altitude-dependent efficiency fluctuations and
+sophisticated energy management units (EMUs) \cite{cinar2025comprehensive,he2025dynamic}. This creates a resource paradox: increasing autonomy for
+GPS-denied or cluttered environments requires additional sensing and processing
+hardware — high-fidelity LiDAR alone can draw up to 6W — which in turn reduces
+the mission duration those capabilities were intended to support
+\cite{peterson2022lidar, liang2026dependency, khan2025ai}. Environmental variability further complicates energy modeling. Aerodynamic drag,
+turbulence, and payload variations make the relationship between flight velocity and
+power consumption inherently non-linear \cite{cosar2025swarm, folk2025towards}.
+Flying either too slowly or too fast results in excessive energy waste, necessitating a
+characteristic ``optimal velocity'' for each mission phase \cite{sanyal2024evplanner,folk2025towards}. Traditional approaches rely on static energy models that treat
+energy preservation and mission time as independent objectives \cite{khan2025ai,cosar2025swarm}; the field is therefore pivoting toward energy-aware path planning
+and physics-guided learning to resolve this ``Knee-point'' problem
+\cite{cosar2025swarm, sanyal2024evplanner}.
+To bridge this gap, this paper proposes a neurosymbolic framework uniting
+Physics-Guided Neural Networks (PgNN) with a Resilient Multi-Modal Expert (MoME)
+fusion architecture. The PgNN embeds high-fidelity physical models — thrust forces,
+aerodynamic drag, and rotor dynamics — directly into the loss function, ensuring
+trajectories are physically feasible and energy-optimal \cite{sanyal2024evplanner}.
+The MoME architecture utilizes an adaptive query router to selectively activate the
+most reliable sensor experts based on real-time environmental quality, disabling
+redundant high-power modules to extend endurance \cite{park2024resilient}.
